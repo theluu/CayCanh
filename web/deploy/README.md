@@ -30,7 +30,7 @@ FLUSH PRIVILEGES;
 
 ```bash
 sudo mkdir -p /var/www && cd /var/www
-sudo git clone <URL_REPO> caycanh && sudo chown -R $USER:www-data caycanh
+sudo git clone https://github.com/theluu/CayCanh.git caycanh && sudo chown -R $USER:www-data caycanh
 cd caycanh/web
 cp .env.example .env
 composer install --no-dev --optimize-autoloader
@@ -62,6 +62,8 @@ Sau đó:
 ```bash
 php artisan migrate --force
 php artisan db:seed --force            # tạo 4 vai trò + tài khoản admin từ ADMIN_EMAIL
+# HOẶC, để có sẵn toàn bộ nội dung + ảnh đã bàn giao (thay cho db:seed):
+#   ./deploy/restore-data.sh && php artisan migrate --force   (rồi đổi mật khẩu các tài khoản)
 npm ci && npm run build
 php artisan storage:link
 php artisan optimize && php artisan filament:optimize

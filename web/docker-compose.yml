@@ -1,0 +1,23 @@
+# MySQL + Redis cho môi trường phát triển (máy local).
+# Khởi động: docker compose up -d   |   Dừng: docker compose down
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: caycanh-mysql
+    environment:
+      MYSQL_DATABASE: caycanh
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: caycanh-redis
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  mysql-data:
